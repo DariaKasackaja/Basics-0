@@ -33,5 +33,27 @@ public class StringFormatterTest
         // Assert
         Assert.Equal("TEST: Jane Smith", result);
     }
-    
+
+    [Fact]
+    public void CreateEmail_WithValidValues_ReturnsString()
+    {
+        string userName = "JohnDoe";
+        string domain = "example.com";
+
+        var result= StringFormatter.CreateEmail(userName, domain);
+
+        Assert.Equal("JohnDoe@example.com", result);
+    }
+
+    [Fact]
+    public void RepeatString_ThreeCount()
+    {
+        string input = "testCount";
+        int count = 3;
+
+        var result = StringFormatter.RepeatString(input, count);
+
+        Assert.Equal("testCounttestCounttestCount", result);
+    }
+
 };
