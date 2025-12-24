@@ -1,0 +1,91 @@
+root = true
+
+[*]
+
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+#Style
+#case style
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+dotnet_naming_style.interface_style.capitalization = pascal_case
+dotnet_naming_style.interface_style.required_prefix = I
+
+dotnet_naming_style.private_field_style.capitalization = camel_case
+dotnet_naming_style.private_field_style.required_prefix = _
+
+#Symbols
+#protected filed
+dotnet_naming_symbols.protected_field.applicable_kinds   = field
+dotnet_naming_symbols.protected_field.applicable_accessibilities = protected
+
+#public filed
+dotnet_naming_symbols.public_field.applicable_kinds = field
+dotnet_naming_symbols.public_field.applicable_accessibilities = public
+
+#readonly and const filed
+dotnet_naming_symbols.readonly_or_const_field.applicable_kinds = field
+dotnet_naming_symbols.readonly_or_const_field.applicable_accessibilities = *
+dotnet_naming_symbols.readonly_or_const_field.required_modifiers = const, readonly
+
+#private filed
+dotnet_naming_symbols.private_field.applicable_kinds = field
+dotnet_naming_symbols.private_field.applicable_accessibilities = private
+
+
+#types
+dotnet_naming_symbols.types.applicable_kinds = namespace, class, struct, enum, property, method, event, delegate
+dotnet_naming_symbols.types.applicable_accessibilities = *
+
+#interface
+dotnet_naming_symbols.interface_symbol.applicable_kinds = interface
+dotnet_naming_symbols.interface_symbol.applicable_accessibilities = *
+
+#Rule
+#name all protected fields using CamelCase
+dotnet_naming_rule.protected_fields_should_be_camel_casing.severity = error
+dotnet_naming_rule.protected_fields_should_be_camel_casing.symbols = protected_field
+dotnet_naming_rule.protected_fields_should_be_camel_casing.style = camel_case_style
+
+#name all public fields using PascalCase
+dotnet_naming_rule.public_fields_should_be_pascal_case.severity = error
+dotnet_naming_rule.public_fields_should_be_pascal_case.symbols = public_field
+dotnet_naming_rule.public_fields_should_be_pascal_case.style = pascal_case_style
+
+# name all constant and fields using PascalCase
+dotnet_naming_rule.readonly_and_const_fields_should_be_pascal_case.severity = error
+dotnet_naming_rule.readonly_and_const_fields_should_be_pascal_case.symbols = readonly_or_const_field
+dotnet_naming_rule.readonly_and_const_fields_should_be_pascal_case.style = pascal_case_style
+
+#rule all private fields 
+dotnet_naming_rule.private_fields_rule.severity = error
+dotnet_naming_rule.private_fields_rule.symbols = private_field
+dotnet_naming_rule.private_fields_rule.style = private_field_style
+
+
+# name types  using PascalCase
+dotnet_naming_rule.types_should_be_pascal_case.severity = error
+dotnet_naming_rule.types_should_be_pascal_case.symbols = types
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case_style
+
+#interface rule
+dotnet_naming_rule.iinterface_symbol_use_rule.severity = error
+dotnet_naming_rule.iinterface_symbol_use_rule.symbols = interface_symbol
+dotnet_naming_rule.iinterface_symbol_use_rule.style = interface_style
+
+# .NET formatting rules
+[*.{cs,vb}]
+csharp_new_line_before_open_brace = all
+
+# Правило для обязательного использования скобок
+dotnet_style_prefer_conditional_expression_over_return = false:suggestion
+
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+
+
+
